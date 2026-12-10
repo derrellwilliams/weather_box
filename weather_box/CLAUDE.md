@@ -70,8 +70,8 @@ Cloud endpoint (free tier)
   - No battery %: the driver board has no circuit to measure the battery, which I checked in its schematic.
 
 ## Build, flash and read the log
-The CLI is bundled inside Arduino IDE.app at `Contents/Resources/app/lib/backend/resources/arduino-cli`.
-1. **Compile** (runs in the sandbox): `arduino-cli compile --libraries ~/.arduino/libraries --build-path firmware/build/<sketch> --fqbn esp32:esp32:XIAO_ESP32C3:PartitionScheme=huge_app firmware/<sketch>`
+The CLI is bundled inside Arduino IDE and isn't on `PATH`, so call it by its full path.
+1. **Compile** (runs in the sandbox): `"/Applications/Arduino IDE.app/Contents/Resources/app/lib/backend/resources/arduino-cli" compile --libraries ~/.arduino/libraries --build-path firmware/build/<sketch> --fqbn esp32:esp32:XIAO_ESP32C3:PartitionScheme=huge_app firmware/<sketch>`
 2. **Upload:** `~/.local/bin/fridge-flash [sketch]` (the default sketch is `fridge_4in26`). It finds the port and waits up to 90 s for the board to wake.
 3. **Read the log:** `~/.local/bin/fridge-serial [seconds]` (default 90). A good cycle prints `Wi-Fi connected`, then the JSON, then `Sleeping N min`. Failures print `Wi-Fi failed`, `Server returned <code>` or `Bad JSON`. To see a whole cycle from the start, start listening, then tap R.
 
@@ -88,8 +88,6 @@ The CLI is bundled inside Arduino IDE.app at `Contents/Resources/app/lib/backend
 
 ## Troubleshooting
 The symptom → cause → fix table is in `docs/troubleshooting.md`. Read it before debugging the device.
-
-The 2026-11-13 move into `weather_box/` left `fridge-flash` untested; if a flash fails, see "After the folder move" in that file.
 
 When something breaks, rule out the layers in order: endpoint (curl with the token) → serial log → `hello_4in26` → cables.
 
@@ -110,7 +108,7 @@ enclosure/                 # 3D-printed case: scripts, STLs, print and assembly 
 3. With the power off, seat the XIAO in the driver board, connect the screen's ribbon cable, and run Seeed's example for that screen.
 4. Upload my sketch and test it on USB with a 1-minute sleep.
 5. Check the battery polarity, plug in the LiPo, set `TEST_MODE 0`, and check that it keeps updating for a few days.
-6. Assemble the case (see `enclosure/ASSEMBLY.md`; skip the magnets, it's a standalone box now).
+6. Assemble the case (see `enclosure/ASSEMBLY.md`; skip the magnets, it's a standalone box).
 
 ## References
 - Driver board wiki: https://wiki.seeedstudio.com/xiao_eink_expansion_board_v2/
