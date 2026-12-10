@@ -4,4 +4,4 @@ Each project lives in its own folder and has its own `CLAUDE.md`, so work from i
 
 | Folder | Project |
 |---|---|
-| `weather_box/` | E-ink fridge display: PurpleAir AQI, weather, battery powered |
+| `weather_box/` | E-ink weather box: PurpleAir AQI, weather, battery powered |

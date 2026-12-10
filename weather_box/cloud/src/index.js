@@ -35,9 +35,8 @@ export default {
 
 function authorized(request, env) {
   if (!env.DEVICE_TOKEN) return false; // fail closed if the token isn't configured
-  const url = new URL(request.url);
   const header = request.headers.get("Authorization") || "";
-  const token = header.startsWith("Bearer ") ? header.slice(7) : url.searchParams.get("token");
+  const token = header.startsWith("Bearer ") ? header.slice(7) : null;
   return token === env.DEVICE_TOKEN;
 }
 
