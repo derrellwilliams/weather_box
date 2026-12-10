@@ -1,4 +1,4 @@
-<img width="1080" height="810" alt="e-ink-box-for-air-quality-weather-xiao-c3-4-26-v0-y83xeiknjs1i1" src="https://github.com/user-attachments/assets/f065d7e3-161f-468e-9f95-3ffd4c86fd21" />
+<img width="1200" height="750" alt="The Weatherbox turning a full circle: e-ink screen, side, magnet back, and round again" src="weather_box/docs/spin.webp" />
 
 A XIAO ESP32-C3 sits on Seeed's ePaper driver board with a 4.26" e-ink screen and an 1800 mAh LiPo, in a 3D-printed case.
 
