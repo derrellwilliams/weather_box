@@ -1,0 +1,29 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  secrets:
+    uses: derrellwilliams/shared-workflows/.github/workflows/secrets.yml@main
+  cloud:
+    uses: derrellwilliams/shared-workflows/.github/workflows/node.yml@main
+    with:
+      directory: weather_box/cloud
+      node-version: "26"
+      run: |
+        npm test
+  # Merges Dependabot and `automerge`-labelled PRs once everything above passed.
+  automerge:
+    needs: [secrets, cloud]
+    uses: derrellwilliams/shared-workflows/.github/workflows/automerge.yml@main
+    permissions:
+      contents: write
+      pull-requests: write
+      statuses: read
