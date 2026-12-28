@@ -8,6 +8,6 @@
     "secrets": "wrangler secret bulk .dev.vars --name \"$(cat .worker-name)\""
   },
   "devDependencies": {
-    "wrangler": "^4.156.2"
+    "wrangler": "^4.176.1"
   }
 }
